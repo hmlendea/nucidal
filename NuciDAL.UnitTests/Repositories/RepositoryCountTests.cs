@@ -20,8 +20,6 @@ namespace NuciDAL.UnitTests.Repositories
             repository = new();
         }
 
-        // -- EntitiesCount ------
-
         [Test]
         public void GivenEmptyRepository_WhenEntitiesCountIsRead_ThenReturnsZero()
             => Assert.That(

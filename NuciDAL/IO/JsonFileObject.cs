@@ -29,7 +29,7 @@ namespace NuciDAL.IO
         {
             using FileStream fileStream = new(path, FileMode.Open, FileAccess.Read);
 
-            return JsonSerializer.Deserialize<T>(fileStream, options);
+            return JsonSerializer.Deserialize<T>(fileStream, Options);
         }
 
         /// <summary>
@@ -40,9 +40,9 @@ namespace NuciDAL.IO
         public void Write(string path, T obj)
             => AtomicFileWriter.Write(
                 path,
-                stream => JsonSerializer.Serialize(stream, obj, options));
+                stream => JsonSerializer.Serialize(stream, obj, Options));
 
-        private readonly JsonSerializerOptions options = new()
+        private static readonly JsonSerializerOptions Options = new()
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             PropertyNameCaseInsensitive = true,

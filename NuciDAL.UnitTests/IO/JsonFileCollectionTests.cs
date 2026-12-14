@@ -94,7 +94,7 @@ namespace NuciDAL.UnitTests.IO
         public void GivenANullCollection_WhenSaving_ThenAnEmptyFileIsCreated()
         {
             jsonFileCollection.SaveEntities(null);
-            Assert.That(File.Exists(filePath), Is.True);
+            Assert.That(File.Exists(filePath));
             Assert.That(File.ReadAllText(filePath), Is.EqualTo(NullJson));
         }
 

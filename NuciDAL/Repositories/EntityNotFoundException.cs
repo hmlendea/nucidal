@@ -63,7 +63,10 @@ namespace NuciDAL.Repositories
         /// <param name="entityId">Entity identifier.</param>
         /// <param name="entityType">Entity type.</param>
         /// <param name="innerException">Inner exception.</param>
-        public EntityNotFoundException(string entityId, Type entityType, Exception innerException)
+        public EntityNotFoundException(
+            string entityId,
+            Type entityType,
+            Exception innerException)
             : base(entityId, entityType, BuildEntityMessage(entityId, entityType.Name), innerException)
         {
         }
@@ -74,7 +77,10 @@ namespace NuciDAL.Repositories
         /// <param name="entityId">Entity identifier.</param>
         /// <param name="entityType">Entity type.</param>
         /// <param name="innerException">Inner exception.</param>
-        public EntityNotFoundException(string entityId, string entityType, Exception innerException)
+        public EntityNotFoundException(
+            string entityId,
+            string entityType,
+            Exception innerException)
             : base(entityId, entityType, BuildEntityMessage(entityId, entityType), innerException)
         {
         }

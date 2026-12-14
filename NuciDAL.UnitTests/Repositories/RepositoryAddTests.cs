@@ -26,8 +26,6 @@ namespace NuciDAL.UnitTests.Repositories
             repository = new();
         }
 
-        // -- Add ------
-
         [Test]
         public void GivenValidEntity_WhenAdded_ThenEntityIsRetrievable()
         {
@@ -130,9 +128,9 @@ namespace NuciDAL.UnitTests.Repositories
             repository.Add(new() { Id = SecondEntityId });
             repository.Add(new() { Id = ThirdEntityId });
 
-            Assert.That(repository.ContainsId(FirstEntityId), Is.True);
-            Assert.That(repository.ContainsId(SecondEntityId), Is.True);
-            Assert.That(repository.ContainsId(ThirdEntityId), Is.True);
+            Assert.That(repository.ContainsId(FirstEntityId));
+            Assert.That(repository.ContainsId(SecondEntityId));
+            Assert.That(repository.ContainsId(ThirdEntityId));
         }
 
         [Test]
@@ -234,8 +232,6 @@ namespace NuciDAL.UnitTests.Repositories
             Assert.That(stored.Value, Is.EqualTo(SecondEntityValue));
         }
 
-        // -- TryAdd ------
-
         [Test]
         public void GivenValidEntity_WhenTryAdded_ThenEntityIsRetrievable()
         {
@@ -248,7 +244,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             TestEntityDataObject retrievedEntity = repository.Get(FirstEntityId);
 
-            Assert.That(added, Is.True);
+            Assert.That(added);
             Assert.That(retrievedEntity, Is.Not.Null);
         }
 
@@ -286,7 +282,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             TestEntityDataObject storedEntity = repository.Get(FirstEntityId);
 
-            Assert.That(added, Is.False);
+            Assert.That(!(added));
             Assert.That(storedEntity.Name, Is.EqualTo(FirstEntityName));
         }
 
@@ -336,7 +332,7 @@ namespace NuciDAL.UnitTests.Repositories
         {
             repository.TryAdd(new() { Id = entityId });
 
-            Assert.That(repository.ContainsId(entityId), Is.True);
+            Assert.That(repository.ContainsId(entityId));
         }
 
         [Test]
@@ -358,8 +354,6 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(stored.Name, Is.Null);
         }
-
-        // -- Argument Guards ------
 
         [Test]
         public void GivenNullEntity_WhenAdded_ThenThrowsArgumentNullException()

@@ -27,8 +27,6 @@ namespace NuciDAL.UnitTests.Repositories
             repository = new();
         }
 
-        // -- Update ------
-
         [Test]
         public void GivenEntityExists_WhenUpdateIsCalled_ThenUpdatesEntityName()
         {
@@ -230,8 +228,6 @@ namespace NuciDAL.UnitTests.Repositories
             Assert.That(stored.Value, Is.EqualTo(updatedValue));
         }
 
-        // -- TryUpdate ------
-
         [Test]
         public void GivenEntityExists_WhenTryUpdateIsCalled_ThenUpdatesEntityName()
         {
@@ -251,7 +247,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             TestEntityDataObject stored = repository.Get(FirstEntityId);
 
-            Assert.That(updated, Is.True);
+            Assert.That(updated);
             Assert.That(stored.Name, Is.EqualTo(SecondEntityName));
         }
 
@@ -293,8 +289,8 @@ namespace NuciDAL.UnitTests.Repositories
                 Value = FirstEntityValue,
             });
 
-            Assert.That(updated, Is.False);
-            Assert.That(repository.ContainsId(AbsentEntityId), Is.False);
+            Assert.That(!(updated));
+            Assert.That(!(repository.ContainsId(AbsentEntityId)));
         }
 
         [Test]
@@ -317,7 +313,7 @@ namespace NuciDAL.UnitTests.Repositories
         {
             bool updated = repository.TryUpdate(new() { Id = AbsentEntityId, Name = FirstEntityName });
 
-            Assert.That(updated, Is.False);
+            Assert.That(!(updated));
             Assert.That(repository.EntitiesCount, Is.EqualTo(0));
         }
 
@@ -397,8 +393,6 @@ namespace NuciDAL.UnitTests.Repositories
             Assert.That(stored.Name, Is.EqualTo(ThirdEntityName));
             Assert.That(stored.Value, Is.EqualTo(SecondEntityValue));
         }
-
-        // -- Argument Guards ------
 
         [Test]
         public void GivenNullEntity_WhenUpdateIsCalled_ThenThrowsArgumentNullException()

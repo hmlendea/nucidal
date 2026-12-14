@@ -381,7 +381,7 @@ namespace NuciDAL.UnitTests.IO
             csvFile.SaveEntities(null);
             IEnumerable<TestEntityDataObject> loadedEntities = csvFile.LoadEntities();
 
-            Assert.That(File.Exists(filePath), Is.True);
+            Assert.That(File.Exists(filePath));
             Assert.That(File.ReadAllText(filePath), Is.Empty);
             Assert.That(loadedEntities, Is.Empty);
         }

@@ -13,8 +13,6 @@ namespace NuciDAL.UnitTests.Repositories
         private static string EntityId => "angetenar";
         private static string EntityTypeName => nameof(TestEntityDataObject);
 
-        // -- Constructor(EntityBase) ------
-
         [Test]
         public void GivenEntityArgument_WhenConstructed_ThenEntityIdIsSet()
         {
@@ -55,8 +53,6 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(exception.Message, Does.Contain("duplicated"));
         }
-
-        // -- Constructor(string, Type) ------
 
         [Test]
         public void GivenEntityIdAndTypeArguments_WhenConstructed_ThenEntityIdIsSet()
@@ -109,8 +105,6 @@ namespace NuciDAL.UnitTests.Repositories
             Assert.That(exception.EntityId, Is.EqualTo(entityId));
         }
 
-        // -- Constructor(string, string) ------
-
         [Test]
         public void GivenEntityIdAndStringTypeArguments_WhenConstructed_ThenEntityIdIsSet()
         {
@@ -143,8 +137,6 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(exception.Message, Does.Contain("duplicated"));
         }
-
-        // -- Constructor(EntityBase, Exception) ------
 
         [Test]
         public void GivenEntityAndInnerExceptionArguments_WhenConstructed_ThenEntityIdIsSet()
@@ -190,8 +182,6 @@ namespace NuciDAL.UnitTests.Repositories
             Assert.That(exception.Message, Does.Contain(EntityId));
         }
 
-        // -- Constructor(string, Type, Exception) ------
-
         [Test]
         public void GivenEntityIdTypeAndInnerExceptionArguments_WhenConstructed_ThenEntityIdIsSet()
         {
@@ -231,8 +221,6 @@ namespace NuciDAL.UnitTests.Repositories
             Assert.That(exception.InnerException, Is.SameAs(innerException));
         }
 
-        // -- Constructor(string, string, Exception) ------
-
         [Test]
         public void GivenEntityIdStringTypeAndInnerExceptionArguments_WhenConstructed_ThenEntityIdIsSet()
         {
@@ -262,8 +250,6 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(exception.InnerException, Is.SameAs(innerException));
         }
-
-        // -- Type hierarchy ------
 
         [Test]
         public void GivenException_WhenCheckedForType_ThenIsEntityException()

@@ -13,8 +13,6 @@ namespace NuciDAL.UnitTests.DataObjects
         private static int FirstEntityValue => 613;
         private static int SecondEntityValue => 873;
 
-        // -- Indexer exclusion ------
-
         [Test]
         public void GivenIndexerEntityWithIdenticalProperties_WhenEqualsIsCalled_ThenReturnsTrue()
         {
@@ -33,7 +31,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -57,7 +55,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -92,8 +90,6 @@ namespace NuciDAL.UnitTests.DataObjects
             Assert.That(entity1.GetHashCode(), Is.EqualTo(entity2.GetHashCode()));
         }
 
-        // -- Equals ------
-
         [Test]
         public void GivenNullComparison_WhenEqualsIsCalled_ThenReturnsFalse()
         {
@@ -106,7 +102,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity.Equals(null);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -121,7 +117,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity.Equals(entity);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -142,7 +138,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -182,7 +178,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -203,7 +199,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -224,7 +220,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -245,7 +241,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -266,7 +262,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -287,7 +283,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -308,7 +304,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -329,7 +325,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -340,10 +336,8 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
-
-        // -- Equals (object overload) ------
 
         [Test]
         public void GivenNullObjectComparison_WhenObjectEqualsIsCalled_ThenReturnsFalse()
@@ -357,7 +351,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity.Equals((object)null);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -372,7 +366,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity.Equals((object)"not-an-entity");
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -387,7 +381,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity.Equals((object)entity);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -408,7 +402,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals((object)entity2);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -429,10 +423,8 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals((object)entity2);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
-
-        // -- GetHashCode ------
 
         [Test]
         public void GivenEqualEntities_WhenGetHashCodeIsCalled_ThenReturnsSameHashCode()
@@ -515,8 +507,6 @@ namespace NuciDAL.UnitTests.DataObjects
             Assert.That(entity1.GetHashCode(), Is.Not.EqualTo(entity2.GetHashCode()));
         }
 
-        // -- ToString ------
-
         [Test]
         public void GivenEntity_WhenToStringIsCalled_ThenReturnsNonNullString()
         {
@@ -581,8 +571,6 @@ namespace NuciDAL.UnitTests.DataObjects
             Assert.That(entity1.ToString(), Is.Not.EqualTo(entity2.ToString()));
         }
 
-        // -- Equals (int key) ------
-
         [Test]
         public void GivenIntKeyEntitiesWithIdenticalProperties_WhenEqualsIsCalled_ThenReturnsTrue()
         {
@@ -599,7 +587,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -618,7 +606,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -632,7 +620,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity.Equals(null);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -646,7 +634,7 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity.Equals(entity);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -665,10 +653,8 @@ namespace NuciDAL.UnitTests.DataObjects
 
             bool result = entity1.Equals(entity2);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
-
-        // -- GetHashCode (int key) ------
 
         [Test]
         public void GivenEqualIntKeyEntities_WhenGetHashCodeIsCalled_ThenReturnsSameHashCode()
