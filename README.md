@@ -211,7 +211,7 @@ This script downloads and executes an external release helper from `https://raw.
 | Workflow | Purpose | What it does |
 |----------|---------|--------------|
 | [ dotnet.yml ](https://github.com/hmlendea/nucidal/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores, builds, and tests the solution on every push and pull request to master |
-| [ github-release.yml ](https://github.com/hmlendea/nucidal/blob/master/.github/workflows/github-release.yml) | GitHub Release | Creates a GitHub Release with packaged artefacts when a version tag is pushed |
+| [ github-release.yml ](https://github.com/hmlendea/nucidal/blob/master/.github/workflows/github-release.yml) | GitHub Release | Packs the NuGet package, uploads it to the GitHub Release with its SHA256 checksum when a release is published |
 | [ nuget-release.yml ](https://github.com/hmlendea/nucidal/blob/master/.github/workflows/nuget-release.yml) | NuGet Release | Publishes the NuGet package to NuGet.org when a version tag is pushed |
 
 ## 🗂️ Project Structure
