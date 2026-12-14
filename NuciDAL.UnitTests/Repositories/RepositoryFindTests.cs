@@ -42,8 +42,8 @@ namespace NuciDAL.UnitTests.Repositories
             List<TestEntityDataObject> resultList = results.ToList();
 
             Assert.That(resultList.Count, Is.EqualTo(2));
-            Assert.That(resultList.Any(e => e.Id == FirstEntityId), Is.True);
-            Assert.That(resultList.Any(e => e.Id == SecondEntityId), Is.True);
+            Assert.That(resultList.Any(e => e.Id == FirstEntityId));
+            Assert.That(resultList.Any(e => e.Id == SecondEntityId));
         }
 
         [Test]
@@ -96,7 +96,7 @@ namespace NuciDAL.UnitTests.Repositories
             List<string> nameList = nameResults.ToList();
 
             Assert.That(nameList.Count, Is.EqualTo(2));
-            Assert.That(nameList.Contains(SecondEntityName), Is.True);
+            Assert.That(nameList.Contains(SecondEntityName));
         }
 
         [Test]
@@ -304,7 +304,7 @@ namespace NuciDAL.UnitTests.Repositories
                 .Find(e => e.Value > 5000)
                 .Any();
 
-            Assert.That(hasMatches, Is.False);
+            Assert.That(!(hasMatches));
         }
 
         [Test]
@@ -329,7 +329,7 @@ namespace NuciDAL.UnitTests.Repositories
                 .GroupBy(e => e.Name)
                 .ToList();
 
-            Assert.That(groupedResults.Any(g => g.Key == "Test" && g.Count() == 2), Is.True);
+            Assert.That(groupedResults.Any(g => g.Key == "Test" && g.Count() == 2));
         }
 
         [Test]
@@ -372,7 +372,7 @@ namespace NuciDAL.UnitTests.Repositories
                 .ToDictionary(e => e.Id);
 
             Assert.That(results.Count, Is.EqualTo(3));
-            Assert.That(results.ContainsKey(FirstEntityId), Is.True);
+            Assert.That(results.ContainsKey(FirstEntityId));
         }
 
         [Test]

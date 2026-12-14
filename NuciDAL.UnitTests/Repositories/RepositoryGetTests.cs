@@ -30,8 +30,6 @@ namespace NuciDAL.UnitTests.Repositories
             repository = new();
         }
 
-        // -- Get ------
-
         [Test]
         public void GivenEntityExists_WhenGetIsCalled_ThenReturnsNonNullEntity()
         {
@@ -182,8 +180,6 @@ namespace NuciDAL.UnitTests.Repositories
             Assert.That(result.Value, Is.EqualTo(entityValue));
         }
 
-        // -- TryGet ------
-
         [Test]
         public void GivenEntityExists_WhenTryGetIsCalled_ThenReturnsNonNullEntity()
         {
@@ -268,8 +264,6 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(result.Id, Is.EqualTo(entityId));
         }
-
-        // -- GetFirst ------
 
         [Test]
         public void GivenMatchingEntityExists_WhenGetFirstIsCalled_ThenReturnsCorrectEntity()
@@ -372,8 +366,6 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(exception.EntityId, Is.EqualTo(string.Empty));
         }
-
-        // -- TryGetFirst ------
 
         [Test]
         public void GivenMatchingEntityExists_WhenTryGetFirstIsCalled_ThenReturnsCorrectEntity()
@@ -481,8 +473,6 @@ namespace NuciDAL.UnitTests.Repositories
                 repository.TryGetFirst(entity => entity.Value == FirstEntityValue),
                 Is.Null);
 
-        // -- GetAll ------
-
         [Test]
         public void GivenEmptyRepository_WhenGetAllIsCalled_ThenReturnsEmptyCollection()
             => Assert.That(
@@ -588,8 +578,6 @@ namespace NuciDAL.UnitTests.Repositories
             Assert.That(resultIds, Contains.Item(SecondEntityId));
         }
 
-        // -- GetRandom ------
-
         [Test]
         public void GivenEmptyRepository_WhenGetRandomIsCalled_ThenThrowsEntityNotFoundException()
             => Assert.That(
@@ -629,7 +617,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             TestEntityDataObject result = repository.GetRandom();
 
-            Assert.That(repository.ContainsId(result.Id), Is.True);
+            Assert.That(repository.ContainsId(result.Id));
         }
 
         [Test]
@@ -679,26 +667,14 @@ namespace NuciDAL.UnitTests.Repositories
             Assert.That(result.Value, Is.EqualTo(FirstEntityValue));
         }
 
-        // -- CloneEntity ------
-
         [Test]
-        public void GivenNullEntity_WhenCloneEntityIsCalled_ThenThrowsArgumentNullException()
+        public void GivenNullEntity_WhenAddIsCalled_ThenThrowsArgumentNullException()
         {
-            Repository<string, TestEntityDataObject> testRepository = new();
-
-            System.Reflection.MethodInfo cloneMethod = typeof(Repository<string, TestEntityDataObject>)
-                .GetMethod("CloneEntity", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-
-            Assert.That(cloneMethod, Is.Not.Null, "CloneEntity method should exist");
-
             Assert.That(
-                () => cloneMethod.Invoke(testRepository, [null]),
-                Throws.TypeOf<System.Reflection.TargetInvocationException>()
-                    .With.InnerException.TypeOf<ArgumentNullException>()
-                    .And.InnerException.Property("ParamName").EqualTo("entity"));
+                () => repository.Add(null!),
+                Throws.TypeOf<ArgumentNullException>()
+                    .With.Property(nameof(ArgumentNullException.ParamName)).EqualTo("entity"));
         }
-
-        // -- Argument Guards ------
 
         [Test]
         public void GivenNullId_WhenGetIsCalled_ThenThrowsArgumentNullException()

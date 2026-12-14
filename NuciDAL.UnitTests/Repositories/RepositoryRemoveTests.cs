@@ -26,8 +26,6 @@ namespace NuciDAL.UnitTests.Repositories
             repository = new();
         }
 
-        // -- Remove (by entity) ------
-
         [Test]
         public void GivenEntityExists_WhenRemoveByEntityIsCalled_ThenDecreasesEntitiesCount()
         {
@@ -47,7 +45,7 @@ namespace NuciDAL.UnitTests.Repositories
             repository.Add(entity);
             repository.Remove(entity);
 
-            Assert.That(repository.ContainsId(FirstEntityId), Is.False);
+            Assert.That(!(repository.ContainsId(FirstEntityId)));
         }
 
         [Test]
@@ -104,10 +102,8 @@ namespace NuciDAL.UnitTests.Repositories
 
             repository.Remove(entity);
 
-            Assert.That(repository.ContainsId(SecondEntityId), Is.True);
+            Assert.That(repository.ContainsId(SecondEntityId));
         }
-
-        // -- Remove (by id) ------
 
         [Test]
         public void GivenEntityExists_WhenRemoveByIdIsCalled_ThenDecreasesEntitiesCount()
@@ -126,7 +122,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             repository.Remove(FirstEntityId);
 
-            Assert.That(repository.ContainsId(FirstEntityId), Is.False);
+            Assert.That(!(repository.ContainsId(FirstEntityId)));
         }
 
         [Test]
@@ -170,7 +166,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             repository.Remove(FirstEntityId);
 
-            Assert.That(repository.ContainsId(SecondEntityId), Is.True);
+            Assert.That(repository.ContainsId(SecondEntityId));
         }
 
         [TestCase("angetenar")]
@@ -182,10 +178,8 @@ namespace NuciDAL.UnitTests.Repositories
 
             repository.Remove(entityId);
 
-            Assert.That(repository.ContainsId(entityId), Is.False);
+            Assert.That(!(repository.ContainsId(entityId)));
         }
-
-        // -- TryRemove (by entity) ------
 
         [Test]
         public void GivenEntityExists_WhenTryRemoveByEntityIsCalled_ThenDecreasesEntitiesCount()
@@ -195,7 +189,7 @@ namespace NuciDAL.UnitTests.Repositories
             repository.Add(entity);
             bool removed = repository.TryRemove(entity);
 
-            Assert.That(removed, Is.True);
+            Assert.That(removed);
             Assert.That(repository.EntitiesCount, Is.EqualTo(0));
         }
 
@@ -207,7 +201,7 @@ namespace NuciDAL.UnitTests.Repositories
             repository.Add(entity);
             repository.TryRemove(entity);
 
-            Assert.That(repository.ContainsId(FirstEntityId), Is.False);
+            Assert.That(!(repository.ContainsId(FirstEntityId)));
         }
 
         [Test]
@@ -215,7 +209,7 @@ namespace NuciDAL.UnitTests.Repositories
         {
             TestEntityDataObject entity = new() { Id = AbsentEntityId };
 
-            Assert.That(repository.TryRemove(entity), Is.False);
+            Assert.That(!(repository.TryRemove(entity)));
         }
 
         [Test]
@@ -246,10 +240,8 @@ namespace NuciDAL.UnitTests.Repositories
             TestEntityDataObject firstEntity = new() { Id = FirstEntityId };
             repository.TryRemove(firstEntity);
 
-            Assert.That(repository.ContainsId(SecondEntityId), Is.True);
+            Assert.That(repository.ContainsId(SecondEntityId));
         }
-
-        // -- TryRemove (by id) ------
 
         [Test]
         public void GivenEntityExists_WhenTryRemoveByIdIsCalled_ThenDecreasesEntitiesCount()
@@ -258,7 +250,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool removed = repository.TryRemove(FirstEntityId);
 
-            Assert.That(removed, Is.True);
+            Assert.That(removed);
             Assert.That(repository.EntitiesCount, Is.EqualTo(0));
         }
 
@@ -269,12 +261,12 @@ namespace NuciDAL.UnitTests.Repositories
 
             repository.TryRemove(FirstEntityId);
 
-            Assert.That(repository.ContainsId(FirstEntityId), Is.False);
+            Assert.That(!(repository.ContainsId(FirstEntityId)));
         }
 
         [Test]
         public void GivenAbsentEntityId_WhenTryRemoveByIdIsCalled_ThenDoesNotThrow()
-            => Assert.That(repository.TryRemove(AbsentEntityId), Is.False);
+            => Assert.That(!(repository.TryRemove(AbsentEntityId)));
 
         [Test]
         public void GivenEmptyRepository_WhenTryRemoveByIdIsCalled_ThenDoesNotThrow()
@@ -300,7 +292,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             repository.TryRemove(FirstEntityId);
 
-            Assert.That(repository.ContainsId(SecondEntityId), Is.True);
+            Assert.That(repository.ContainsId(SecondEntityId));
         }
 
         [TestCase("angetenar")]
@@ -312,7 +304,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             repository.TryRemove(entityId);
 
-            Assert.That(repository.ContainsId(entityId), Is.False);
+            Assert.That(!(repository.ContainsId(entityId)));
         }
 
         [Test]
@@ -359,8 +351,6 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(repository.EntitiesCount, Is.EqualTo(0));
         }
-
-        // -- Argument Guards ------
 
         [Test]
         public void GivenNullEntity_WhenRemoveByEntityIsCalled_ThenThrowsArgumentNullException()

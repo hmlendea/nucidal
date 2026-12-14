@@ -23,13 +23,9 @@ namespace NuciDAL.UnitTests.Repositories
             repository = new();
         }
 
-        // -- ContainsId ------
-
         [Test]
         public void GivenEmptyRepository_WhenContainsIdIsCalled_ThenReturnsFalse()
-            => Assert.That(
-                repository.ContainsId(FirstEntityId),
-                Is.False);
+            => Assert.That(!(repository.ContainsId(FirstEntityId)));
 
         [Test]
         public void GivenEntityExists_WhenContainsIdIsCalled_ThenReturnsTrue()
@@ -38,7 +34,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool result = repository.ContainsId(FirstEntityId);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -48,7 +44,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool result = repository.ContainsId(AbsentEntityId);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -58,7 +54,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool result = repository.ContainsId(FirstEntityId);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -71,7 +67,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool result = repository.ContainsId(FirstEntityId);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -82,7 +78,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool result = repository.ContainsId(FirstEntityId);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -93,7 +89,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool result = repository.ContainsId(FirstEntityId);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -103,9 +99,9 @@ namespace NuciDAL.UnitTests.Repositories
             repository.Add(new() { Id = SecondEntityId });
             repository.Add(new() { Id = ThirdEntityId });
 
-            Assert.That(repository.ContainsId(FirstEntityId), Is.True);
-            Assert.That(repository.ContainsId(SecondEntityId), Is.True);
-            Assert.That(repository.ContainsId(ThirdEntityId), Is.True);
+            Assert.That(repository.ContainsId(FirstEntityId));
+            Assert.That(repository.ContainsId(SecondEntityId));
+            Assert.That(repository.ContainsId(ThirdEntityId));
         }
 
         [Test]
@@ -117,7 +113,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool result = repository.ContainsId(AbsentEntityId);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
 
         [Test]
@@ -129,7 +125,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool result = repository.ContainsId(FirstEntityId);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [TestCase("angetenar")]
@@ -141,7 +137,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool result = repository.ContainsId(entityId);
 
-            Assert.That(result, Is.True);
+            Assert.That(result);
         }
 
         [Test]
@@ -152,7 +148,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool result = repository.ContainsId(FirstEntityId);
 
-            Assert.That(result, Is.False);
+            Assert.That(!(result));
         }
     }
 }

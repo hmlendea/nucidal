@@ -68,7 +68,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(entitiesCount, Is.EqualTo(1));
             Assert.That(seededRepository.FetchCount, Is.EqualTo(1));
-            Assert.That(seededRepository.ContainsId(FirstEntityId), Is.True);
+            Assert.That(seededRepository.ContainsId(FirstEntityId));
         }
 
         [Test]
@@ -252,8 +252,8 @@ namespace NuciDAL.UnitTests.Repositories
 
             bool wasUpdated = repository.TryUpdate(entity);
 
-            Assert.That(wasUpdated, Is.False);
-            Assert.That(repository.ContainsId(ThirdEntityId), Is.False);
+            Assert.That(!(wasUpdated));
+            Assert.That(!(repository.ContainsId(ThirdEntityId)));
         }
 
         [Test]
@@ -261,7 +261,7 @@ namespace NuciDAL.UnitTests.Repositories
         {
             repository.Remove(FirstEntityId);
 
-            Assert.That(repository.ContainsId(FirstEntityId), Is.False);
+            Assert.That(!(repository.ContainsId(FirstEntityId)));
         }
 
         [Test]
@@ -274,7 +274,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             repository.Remove(entity);
 
-            Assert.That(repository.ContainsId(FirstEntityId), Is.False);
+            Assert.That(!(repository.ContainsId(FirstEntityId)));
         }
 
         [Test]
@@ -282,7 +282,7 @@ namespace NuciDAL.UnitTests.Repositories
         {
             repository.TryRemove(FirstEntityId);
 
-            Assert.That(repository.ContainsId(FirstEntityId), Is.False);
+            Assert.That(!(repository.ContainsId(FirstEntityId)));
         }
 
         [Test]
@@ -295,7 +295,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             repository.TryRemove(entity);
 
-            Assert.That(repository.ContainsId(FirstEntityId), Is.False);
+            Assert.That(!(repository.ContainsId(FirstEntityId)));
         }
 
         [Test]
@@ -466,7 +466,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(repository.EntitiesCount, Is.EqualTo(2));
             Assert.That(repository.Get(FirstEntityId), Is.EqualTo(seededEntity));
-            Assert.That(repository.ContainsId(SecondEntityId), Is.False);
+            Assert.That(!(repository.ContainsId(SecondEntityId)));
         }
 
         [Test]
@@ -492,8 +492,8 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(repository.EntitiesCount, Is.EqualTo(2));
             Assert.That(repository.Get(FirstEntityId), Is.EqualTo(seededEntity));
-            Assert.That(repository.ContainsId(SecondEntityId), Is.False);
-            Assert.That(repository.ContainsId(ThirdEntityId), Is.True);
+            Assert.That(!(repository.ContainsId(SecondEntityId)));
+            Assert.That(repository.ContainsId(ThirdEntityId));
         }
 
         [Test]
@@ -533,7 +533,7 @@ namespace NuciDAL.UnitTests.Repositories
 
             Assert.That(repository.EntitiesCount, Is.EqualTo(2));
             Assert.That(repository.Get(FirstEntityId), Is.EqualTo(seededEntity));
-            Assert.That(repository.ContainsId(SecondEntityId), Is.True);
+            Assert.That(repository.ContainsId(SecondEntityId));
             Assert.That(repository.FetchCount, Is.EqualTo(2));
         }
 

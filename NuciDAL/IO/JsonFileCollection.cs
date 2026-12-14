@@ -29,7 +29,7 @@ namespace NuciDAL.IO
         {
             using FileStream fileStream = new(FileName, FileMode.Open, FileAccess.Read);
 
-            IEnumerable<T>? entities = JsonSerializer.Deserialize<IEnumerable<T>>(fileStream, options);
+            IEnumerable<T>? entities = JsonSerializer.Deserialize<IEnumerable<T>>(fileStream, Options);
 
             if (entities is null)
             {
@@ -47,10 +47,10 @@ namespace NuciDAL.IO
         {
             AtomicFileWriter.Write(
                 FileName,
-                fileStream => JsonSerializer.Serialize(fileStream, entities, options));
+                fileStream => JsonSerializer.Serialize(fileStream, entities, Options));
         }
 
-        private readonly JsonSerializerOptions options = new()
+        private static readonly JsonSerializerOptions Options = new()
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             WriteIndented = true

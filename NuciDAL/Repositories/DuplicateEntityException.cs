@@ -17,7 +17,7 @@ namespace NuciDAL.Repositories
             : base(entity, BuildMessage(entity.Id, entity.GetType().Name))
         {
         }
-        
+
         /// <summary>
         /// Initializes a new instance of the <see cref="DuplicateEntityException"/> exception.
         /// </summary>
@@ -54,7 +54,10 @@ namespace NuciDAL.Repositories
         /// <param name="entityId">Entity identifier.</param>
         /// <param name="entityType">Entity type.</param>
         /// <param name="innerException">Inner exception.</param>
-        public DuplicateEntityException(string entityId, Type entityType, Exception innerException)
+        public DuplicateEntityException(
+            string entityId,
+            Type entityType,
+            Exception innerException)
             : base(entityId, entityType, BuildMessage(entityId, entityType.Name), innerException)
         {
         }
@@ -65,7 +68,10 @@ namespace NuciDAL.Repositories
         /// <param name="entityId">Entity identifier.</param>
         /// <param name="entityType">Entity type.</param>
         /// <param name="innerException">Inner exception.</param>
-        public DuplicateEntityException(string entityId, string entityType, Exception innerException)
+        public DuplicateEntityException(
+            string entityId,
+            string entityType,
+            Exception innerException)
             : base(entityId, entityType, BuildMessage(entityId, entityType), innerException)
         {
         }

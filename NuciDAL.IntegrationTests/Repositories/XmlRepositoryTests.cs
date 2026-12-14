@@ -87,7 +87,7 @@ namespace NuciDAL.IntegrationTests.Repositories
             Assert.That(persistedEntities, Has.Length.EqualTo(2));
             Assert.That(reopenedRepository.Get(FirstEntityId), Is.EqualTo(updatedEntity));
             Assert.That(reopenedRepository.Get(ThirdEntityId), Is.EqualTo(addedEntity));
-            Assert.That(reopenedRepository.ContainsId(SecondEntityId), Is.False);
+            Assert.That(!(reopenedRepository.ContainsId(SecondEntityId)));
         }
 
         [Test]
@@ -241,7 +241,7 @@ namespace NuciDAL.IntegrationTests.Repositories
             Assert.That(persistedEntities, Has.Length.EqualTo(2));
             Assert.That(reopenedRepository.Get(1), Is.EqualTo(updatedEntity));
             Assert.That(reopenedRepository.Get(3), Is.EqualTo(addedEntity));
-            Assert.That(reopenedRepository.ContainsId(2), Is.False);
+            Assert.That(!(reopenedRepository.ContainsId(2)));
         }
     }
 }

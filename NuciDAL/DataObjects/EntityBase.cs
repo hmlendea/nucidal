@@ -69,7 +69,9 @@ namespace NuciDAL.DataObjects
                     continue;
                 }
 
-                if (thisValue is null || otherValue is null || thisValue.NotEquals(otherValue))
+                if (thisValue is null ||
+                    otherValue is null ||
+                    thisValue.NotEquals(otherValue))
                 {
                     return false;
                 }
